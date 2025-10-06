@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>天目山蕨类植物识别</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+    <h2 class="text-center mb-4"> 天目山蕨类植物识别</h2>
+    <h3 class="text-center mb-4">（本模型无法区分或识别其他植物类群，请确保对象为蕨类或石松类植物）</h3>
+    <div class="card p-4 shadow-lg">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">上传图片：</label>
+                <input class="form-control" type="file" name="file" accept="image/*" required>
+            </div>
+
+            <button class="btn btn-success w-100" type="submit">提交</button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="alert alert-info mt-4">
+        <h4>识别结果：</h4>
+        <p>{{ result }}</p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
